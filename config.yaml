@@ -1,0 +1,42 @@
+# RMPU Configuration
+
+# Synthetic Data Parameters
+data:
+  n_points: 2048
+  space_size: 10.0
+  sphere_center: [2.5, 2.5, 5.0]
+  sphere_radius: 1.5
+  cube_center: [7.5, 7.5, 5.0]
+  cube_size: 2.0
+  noise_std: 0.05
+
+# Model Parameters
+model:
+  input_dim: 3  # xyz coordinates
+  hidden_dim: 64
+  num_classes: 3  # background, sphere, cube
+
+# RMPU Safety Parameters
+rmpu:
+  delta: 0.01          # Minimum improvement threshold (1%)
+  epsilon: 0.001       # Maximum anchor degradation (0.1%)
+  max_shrink_steps: 5  # Maximum backtracking attempts
+  shrink_factor: 0.5   # Step size reduction factor
+  learning_rate: 0.01  # Base update learning rate
+
+# Click Simulation Parameters
+simulation:
+  num_clicks: 10
+  click_region_size: 256  # Number of points in clicked region
+
+# Evaluation Parameters
+evaluation:
+  target_miou_monotonic: true
+  target_nd_percent: 99.0
+  target_latency_ms: 5.0
+
+# Visualization Parameters
+visualization:
+  point_size: 2.0
+  save_format: png
+  dpi: 300
